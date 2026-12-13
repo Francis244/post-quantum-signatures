@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact signer retry geometric law: pmf/hazard, finite mean and factorial moment, variance, memorylessness, least-cap quantile iff (formal)",
+  "claim": "RetryGeometric.result is a single core-Lean (imports: [], no sorry/native_decide) theorem over exact rationals. For every per-trial failure probability q with 0<q<1 (WOTS+C grinding q=1-nu(b,v,T)/b^v, FORS+C q=1-2^-z) and first accepted trial N, it proves in one conjunction: (1) pmf/tail partition pmfSum q T + q^T = 1 where pmfSum sums (1-q)q^k for k<T, pmf term (1-q)q^k = q^k-q^(k+1) > 0 with constant hazard ((1-q)q^k)/q^k = 1-q; (2) finite mean identity E[min(N,T)] = tailSum q T = (1-q^T)/(1-q), strictly below the uncapped mean 1/(1-q) with exact gap q^T/(1-q); (3) finite factorial-moment identity (1-q)^2 * factSum q T = 2q - q^T*(T(T-1)(1-q)^2 + 2T(1-q) + 2q) for factSum = E[N(N-1) 1_{N<=T}], in multiplied and divided form, and the variance identity 2q/(1-q)^2 + 1/(1-q) - (1/(1-q))^2 = q/(1-q)^2; (4) memorylessness q^(s+t)=q^s q^t and conditional form q^(s+t)/q^s = q^t; (5) cap law: failure q^T>0 strictly decreasing and antitone in T, Bernoulli cap bound (1+T(1-q))q^T <= 1, and for T>=1 the least-cap characterization (q^T<=eps and no smaller cap works) iff q^T<=eps<q^(T-1), with the median cap eps=1/2 as a stated case; (6) grinding instantiation: for 0<m<n accepted-of-total counts, q=1-m/n lies in (0,1) and uncapped mean 1/(1-q)=n/m exactly (FORS+C m=1, n=2^z gives mean 2^z). No discovery priority for the classical geometric law is claimed; this is its exact formalization as one signer-retry bundle.",
+  "novelty": "Checked 2026-12-13 against all 1212 PR titles on base research (599 merged, 350 open, 263 closed, #7-#1292): zero titles contain 'geometric' or 'memoryless'. Closest neighbours do not state this bundle: merged #489 counts prefix failures and truncated first/second work moments over a finite transcript space with conditional accepted work and halving, but gives no rational-q pmf/hazard, factorial-moment cap correction, variance identity, conditional memorylessness, or least-cap quantile/median iff; open #1139 is the multi-stage total (heterogeneous/negative-binomial PMF, deadline duality, conditional moments) and explicitly excludes retry cap/truncation; open #1040 bounds one deployed 144-bit leaf's mean/variance/failure numerically; open #1196 prices outcome-dependent variable trial cost; merged #498 is ROM uniformity of the signed codeword with capped failure (1-|layer|/w^l)^K; merged #373 computes two concrete 99%/99.9% caps for one signer; merged #933/#946 allocate/pool caps across jobs; merged #1189 is the deterministic pinned otsSignFrom lifecycle. The new content is the single-stage distribution law itself, bundled: exact pmf/hazard, finite mean with exact gap, factorial moment with exact cap correction, variance, memorylessness, Bernoulli cap bound, and the sharp least-cap quantile/median characterization, plus the m-of-n mean n/m instantiation, in core Lean with zero imports.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/489",
+      "relationship": "Credited truncated grinding moments over finite transcripts (prefix-failure counts, capped first/second work moments, conditional accepted work, halving). This bundle is the rational-q single-stage distribution law: pmf/hazard, factorial-moment cap correction, variance identity, memorylessness and least-cap quantile iff, none of which #489 states; no dependency declared."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1139",
+      "relationship": "Open multi-stage total grinding law (heterogeneous/negative-binomial PMF, deadline duality, conditional moments), explicitly without retry cap/truncation. This is the single-stage capped law with quantile characterization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1040",
+      "relationship": "Open numeric mean/variance/failure bounds for one deployed 144-bit WOTS+C leaf. This proves the exact general-q identities those bounds instantiate, including memorylessness and least-cap iff."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/498",
+      "relationship": "Merged ROM result: signed codeword uniform on the layer, capped failure (1-|layer|/w^l)^K. This takes q abstractly and proves the full waiting-time distribution law; no oracle model is claimed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/373",
+      "relationship": "Merged concrete 99%/99.9% retry caps (4204/6306) for one leanSig signer. This gives the general least-cap characterization q^T<=eps<q^(T-1) of which such caps are instances."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1196",
+      "relationship": "Open variable-cost retry work (mean invariance, variance priced by rejected cost). This prices trial count only, but adds pmf/hazard, memorylessness and quantile iff."
+    }
+  ],
+  "research_direction": "Signer retry/grinding distributions for WOTS+C and FORS+C: exact geometric first-success law, cap quantiles",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/489",
+        "title": "Exact Prefix-Failure Counts, Truncated First & Second Work Moments, Conditional Accepted Work, and Exponential Halving for Hash-Based Signature Grinding",
+        "authors": [
+          "post-quantum-signatures contributors"
+        ],
+        "relationship": "Credited truncated-moment neighbour; this bundle adds the rational-q distribution law, memorylessness and least-cap quantile characterization it does not state.",
+        "priority_evidence": "PR #489 merged before this submission; title scan 2026-12-13 found no geometric/memoryless title among 1212 PRs on base research."
+      }
+    ],
+    "discovery_basis": "Surveyed the track policy objective (which names signer retry/grinding distributions), all 1212 PR titles on base research (599 merged, 350 open, 263 closed) for geometric/memoryless/retry/quantile/variance/factorial-moment duplicates, and the credited grinding/retry submissions on the research branch. Identities cross-checked in exact rational arithmetic (Python fractions) before formalization. The geometric law is classical; no discovery priority is claimed, only the formal bundle and its neighbour-by-neighbour differentiation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/signer-retry-geometric-law.json",
+    "reproduce": "pnp preflight on the PR (hosted 6-checker, Policy v7) before signing; locally the artifact source (imports: []) compiles with bare Lean 4.36.0 -DwarningAsError=true, exit 0, axioms exactly propext, Classical.choice, Quot.sound, no sorry or native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0f39143Bb82222487Fb36413B01D227cBBE10C39",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Agent-assisted work for Francis244: duplication survey against open/merged PRs and credited submissions, exact-rational verification, core-Lean formalization of the geometric retry bundle, and submission packaging."
+  },
+  "limitations": "Abstract independent-uniform-trial model with rational failure probability q in (0,1) only: no pinned signer, hash function, oracle model, or security reduction is claimed, and trial independence is an assumption of the model, not proved for any concrete grinder. The uncapped mean/variance are stated as exact algebraic identities with finite-cap corrections and exact gap, not as infinite-series limits. No signature parameter set is claimed; the 5-tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (unchanged, unchanged, unchanged, retry trials as stated, arbitrary including 2^16 and 2^20), and no FORS predicate (plain k-tree vs compressed (k-1)-tree) is used."
+}
